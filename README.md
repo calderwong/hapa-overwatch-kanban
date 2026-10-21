@@ -36,6 +36,29 @@ Every Hapa app build should get an Overwatch Kanban project before implementatio
 
 Agents should append progress, blockers, handoffs, verification notes, and review evidence to the project event log. The UI/API/CLI board is a projection of those events.
 
+## Prerequisites and local setup
+
+Use Node.js 18 or newer, matching [package.json](package.json). The board
+engine uses Node built-ins and declares no package dependencies; no install or
+build is required for the existing source CLI/server. From this checkout:
+
+```sh
+node bin/overwatch-kanban.mjs help
+```
+
+Before starting `npm start`, verify that this is the intended owner checkout and
+that port 5181 is not already serving it elsewhere. Do not start another board
+service just to inspect documentation. Project config and seed events are
+source; live `data/<project-id>/events.ndjson` is private append-only state.
+Reads/smoke can initialize a missing project log from its seed, so use a temporary
+seed-only fixture when validating a historical source copy. Do not present a
+fresh seed as the current canonical board or overwrite an existing event log.
+
+This remains a prototype/scaffold coordination engine. Setup and fixture smoke
+do not authorize messages, task movements, review decisions, asset generation
+or another owner's implementation work. Preserve project-specific gates and
+distinguish event replay, current live state and human acceptance.
+
 ## Run
 
 ```bash
