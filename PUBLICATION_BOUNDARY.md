@@ -2,7 +2,7 @@
 
 Generated: 2026-06-01T06:27:37.808Z
 
-This repository is a source-only publication rehearsal for `hapa-overwatch-kanban`.
+This repository is the public source snapshot for `hapa-overwatch-kanban`. The dated rehearsal describes its initial packaging.
 
 ## Included
 
@@ -18,6 +18,7 @@ This repository is a source-only publication rehearsal for `hapa-overwatch-kanba
 
 ## Gates
 
-- No remote exists in this local rehearsal repo.
-- Do not push until final publication preflight, gitleaks, owner/visibility, and operator approval gates clear.
+- Review each change against the current GitHub ref and check the staged paths and secret scan before publishing.
+- Keep native project configurations, board seeds and generated source indexes out of a public delta unless individually reviewed as publication-safe fixtures.
+- Verify public source behavior against the fixtures shipped on GitHub. Native roadmap and board features may require coordinated code, schema and fixture updates.
 - Keep companion payloads in `hapa-vault`.
