@@ -129,3 +129,7 @@ The event model is intentionally small so other Hapa nodes can write to it from 
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+## Interface checks
+
+[Compare the documented interfaces](docs/FEATURE_PARITY.md) and see what each check can establish for this source edition.
