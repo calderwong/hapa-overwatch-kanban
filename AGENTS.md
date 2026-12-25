@@ -41,3 +41,7 @@ curl -fsS http://127.0.0.1:5181/v1/projects
 - `hapa-local://desktop/hapa` is the Hapa front door and node map.
 - `hapa-local://desktop/.Overwatch` is the operations knowledgebase.
 - `hapa-local://desktop/Hapa_Worldbuilding_Wiki` stores protocol and operations documentation.
+
+## Code and documentation always sync — 2026-12-25
+
+Push what you commit, at once. Code and documentation always sync to this repository's home on GitHub, public or private, and nobody asks Calder about it. Data that a running copy made follows `.hapa/sync.json`; without a rule it stays. Keys never go. Never force. The rule: [Code, documentation and data](https://github.com/calderwong/hapa/blob/main/docs/CODE_DOCS_AND_DATA.md).
