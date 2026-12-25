@@ -1,0 +1,9 @@
+{
+  "schema": "hapa.sync/v1",
+  "node": "hapa-overwatch-kanban",
+  "data": [
+    { "kind": "The boards of this copy: their set-up, their first Tasks and every event since", "paths": ["config/projects/**", "seed/**", "data/**"], "rule": "stays" },
+    { "kind": "Made again at any time", "paths": ["graphify-out/**"], "rule": "stays" },
+    { "kind": "Plans that were attached to a Task", "paths": ["public/Users/**", "public/living-light/**"], "rule": "stays" }
+  ]
+}

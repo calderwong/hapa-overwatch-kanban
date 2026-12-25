@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/task-completion-memorial-request.schema.json",
+  "title": "Hapa Task Completion Memorial Request",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "requestId",
+    "completion",
+    "attribution",
+    "visualBrief",
+    "gptImageRequest",
+    "krea2OpenQuest"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "hapa.task-completion-memorial-request.v1" },
+    "taskId": { "type": "string", "minLength": 1 },
+    "requestId": { "type": "string", "minLength": 1 },
+    "closeAttemptId": { "type": "string", "minLength": 1 },
+    "completion": {
+      "type": "object",
+      "required": ["summary", "evidence"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "required": ["label"],
+                "properties": {
+                  "label": { "type": "string", "minLength": 1 },
+                  "href": { "type": ["string", "null"] },
+                  "sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["closer", "harness", "model"],
+      "properties": {
+        "closer": { "type": "object" },
+        "harness": { "type": "object" },
+        "model": { "type": "object" },
+        "buildWeek": { "type": "object" },
+        "imageTool": { "type": "object" },
+        "displayCredits": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "visualBrief": {
+      "type": "object",
+      "required": ["artDirectionId", "taskSignature"],
+      "properties": {
+        "artDirectionId": { "type": "string", "minLength": 1 },
+        "taskSignature": { "type": "string", "minLength": 1 },
+        "scene": { "type": ["string", "null"] },
+        "subject": { "type": ["string", "null"] },
+        "action": { "type": ["string", "null"] },
+        "palette": { "type": "array", "items": { "type": "string" } },
+        "motifs": { "type": "array", "items": { "type": "string" } },
+        "constraints": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "gptImageRequest": {
+      "type": "object",
+      "required": ["prompt"],
+      "properties": {
+        "provider": { "type": "string" },
+        "product": { "type": "string" },
+        "surface": { "type": "string" },
+        "model": { "type": ["string", "null"] },
+        "modelDisclosure": { "type": "string" },
+        "settings": { "type": "object" },
+        "prompt": { "type": "string", "minLength": 1 },
+        "promptSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    },
+    "krea2OpenQuest": {
+      "type": "object",
+      "required": ["questId", "prompt", "creditPolicy"],
+      "properties": {
+        "questId": { "type": "string", "minLength": 1 },
+        "status": { "const": "open" },
+        "provider": { "type": "string" },
+        "prompt": { "type": "string", "minLength": 1 },
+        "promptSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "requiredEvidence": { "type": "array", "items": { "type": "string" } },
+        "creditPolicy": {
+          "type": "object",
+          "required": ["unit", "nonMonetary", "awardCondition"],
+          "properties": {
+            "unit": { "type": "string", "minLength": 1 },
+            "nonMonetary": { "const": true },
+            "awardCondition": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

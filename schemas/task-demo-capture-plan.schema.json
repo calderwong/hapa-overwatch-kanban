@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/task-demo-capture-plan.schema.json",
+  "title": "Hapa Task Product Demo Capture Plan",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "captureId",
+    "eligibility",
+    "intent",
+    "capture",
+    "edit"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "hapa.task-demo-capture-plan.v1" },
+    "taskId": { "type": "string", "minLength": 1 },
+    "captureId": { "type": "string", "minLength": 1 },
+    "eligibility": { "enum": ["required", "optional", "not_applicable"] },
+    "intent": {
+      "type": "object",
+      "required": ["viewerEmotion", "proofMoment"],
+      "properties": {
+        "viewerEmotion": { "type": "string", "minLength": 1 },
+        "narrativeBeat": { "type": ["string", "null"] },
+        "beforeState": { "type": ["string", "null"] },
+        "action": { "type": ["string", "null"] },
+        "payoff": { "type": ["string", "null"] },
+        "proofMoment": { "type": "string", "minLength": 1 }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": ["surface", "targetDurationSeconds", "maxDurationSeconds", "fps", "audioPolicy", "privacyBoundary"],
+      "properties": {
+        "surface": { "type": "string", "minLength": 1 },
+        "targetDurationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "maxDurationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "audioPolicy": { "type": "string", "minLength": 1 },
+        "privacyBoundary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "edit": {
+      "type": "object",
+      "required": ["hyperframesRole"],
+      "properties": {
+        "hyperframesRole": { "type": "string", "minLength": 1 },
+        "heygenBeatIds": { "type": "array", "items": { "type": "string" } },
+        "directorTags": { "type": "array", "items": { "type": "string" } },
+        "preferredTransition": { "type": "string" },
+        "handleSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "heroWindow": { "type": "object" },
+        "reuseNotes": { "type": ["string", "null"] }
+      }
+    },
+    "source": { "type": "object" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "hapa.repository-board-evidence/v1",
+  "date": "2026-12-02",
+  "project": "hapa-app-hapa-harness",
+  "task": "hh-board-020",
+  "scope": "Linear strategies, repository board visibility and reusable Hapa policy; no Living Avatar product implementation",
+  "checks": {
+    "focused_tests": {"passed": 27, "failed": 0},
+    "existing_board_smoke": {"passed": 8, "failed": 0},
+    "browser": ["Kanban preserved", "two strategies rendered side by side", "strategy revision saved with Codex attribution", "step reordered and saved in alternative revision 3", "pause persisted through existing service reload", "resume succeeded from UI"],
+    "remote": {"repository": "calderwong/hapa-harness", "private": true, "repository_id": "1468501350", "branch": "hapa-board", "first_commit": "7643bdfefe4aa23d3214d173624c6e9ebfaef08a", "later_commit": "262ea3a8d2d028a239db1f40f04685889b41847a", "later_source_event": "strategy-7653299c-9ca1-43ea-9e45-f2531baa0817", "later_source_sha256": "4319a58a6f7bf2a63f2198585801772668360dd27e7da18202c186e05485e901", "source_event_at": "2026-12-02T20:49:33.544Z", "publication_confirmed_at": "2026-12-02T20:49:43.688Z", "snapshot_bytes": 230740, "tasks": 41, "strategies": 2, "steps_per_strategy": 34, "exact_readback_matches_receipt": true},
+    "recovery": "Two simulated lost acknowledgments reconciled exact existing Git blob hashes without duplicate ref updates",
+    "privacy_and_race": "Repository ID/private mismatch, paused ref update and foreign branch changes refuse; exported private comments and local paths excluded",
+    "cross_origin_control": {"status": 403},
+    "process": "Existing launchd owner only; one sequential gh child per transport, no shell/GUI. After real readback, pgrep matched zero gh api children (exit 1 is no matches). No owned publication lock remained.",
+    "secret_scan": "gitleaks staged scans passed for Overwatch, Harness, Hapa front door and Wiki"
+  },
+  "policy": {"front_door_commit": "45a8716", "wiki_commit": "ce0d627", "second_brain_slug": "hapa-repository-board-policy-v1", "article_id": "article:371d55e29c2dc76f", "revision": "ad7b499d5e4d601fc11372fdd0edd04c8d6624f512fadcc6d8bb2ee631deebbe", "fresh_check": true},
+  "harness_binding_commit": "4600735",
+  "limitations": ["Near-live publisher requires the existing Mac owner and network; GitHub viewers refresh for later editions", "Only Harness binding enabled; other repositories are not silently onboarded", "Private raw history and evidence remain with canonical owners", "Strategy preference is an attributed proposal, not human acceptance or a task execution grant"]
+}

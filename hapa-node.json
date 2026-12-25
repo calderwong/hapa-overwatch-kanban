@@ -1,5 +1,32 @@
 {
   "id": "hapa-overwatch-kanban",
   "name": "Hapa Overwatch Kanban",
-  "intention": "Append-only project boards, event logs, projections, and review gates for the Hapa ecosystem."
+  "intention": "Append-only project boards, event logs, projections, and review gates for the Hapa ecosystem.",
+  "node_id": "hapa-overwatch-kanban",
+  "display_name": "Hapa Overwatch Kanban",
+  "description": "Append-only project boards, event logs, projections, and review gates for the Hapa ecosystem.",
+  "node_type": "coordination",
+  "default_port": 5181,
+  "auth_type": "local",
+  "launch_config": {
+    "command": "npm start",
+    "cwd": "."
+  },
+  "capabilities": [
+    "kanban",
+    "append-only-events",
+    "project-coordination",
+    "review-gates",
+    "quest-keeper-projections"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "projects": "/v1/projects"
+  },
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "protocol": "docs/OVERWATCH_KANBAN_PROTOCOL.md",
+    "qa": "docs/QA_CHECKLIST.md"
+  }
 }

@@ -1,3 +1,4 @@
+import { renderWorkflow } from './workflow-ui.js';
 const DEFAULT_PROJECT_ID = 'hapa-black-horizon-mvp';
 
 let state = null;
@@ -5,6 +6,8 @@ let controlPlane = null;
 let agentCrewOps = null;
 let projects = [];
 let projectId = new URLSearchParams(window.location.search).get('project') || DEFAULT_PROJECT_ID;
+const AUTO_REFRESH_MS = 60000;
+let refreshInFlight = false;
 
 const board = document.querySelector('#board');
 const projectTitle = document.querySelector('#projectTitle');
@@ -15,6 +18,12 @@ const recordRule = document.querySelector('#recordRule');
 const protocolFlow = document.querySelector('#protocolFlow');
 const telemetryGrid = document.querySelector('#telemetryGrid');
 const actorLoad = document.querySelector('#actorLoad');
+const roadmapGrid = document.querySelector('#roadmapGrid');
+const milestoneRows = document.querySelector('#milestoneRows');
+const epicRows = document.querySelector('#epicRows');
+const criticalPath = document.querySelector('#criticalPath');
+const dependencyHealth = document.querySelector('#dependencyHealth');
+const lovableGates = document.querySelector('#lovableGates');
 const controlPlaneGrid = document.querySelector('#controlPlaneGrid');
 const controlPlaneLanes = document.querySelector('#controlPlaneLanes');
 const controlPlaneNodes = document.querySelector('#controlPlaneNodes');
@@ -137,7 +146,15 @@ reviewDecision.addEventListener('change', renderReviewDecisionControls);
 
 await loadProjects();
 await loadState();
-setInterval(loadState, 15000);
+setInterval(autoRefreshState, AUTO_REFRESH_MS);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void loadState();
+});
+
+function autoRefreshState() {
+  if (document.visibilityState === 'hidden') return;
+  void loadState();
+}
 
 async function loadProjects() {
   const response = await fetch('/v1/projects');
@@ -156,38 +173,59 @@ function renderProjectSelector() {
 }
 
 async function loadState() {
-  const response = await fetch(`/v1/projects/${projectId}/state`);
-  const payload = await response.json();
-  if (!payload.ok) throw new Error(payload.error || 'Failed to load state.');
-  state = payload.state;
+  if (refreshInFlight || document.querySelector('#workflow-detail')?.open) return;
+  refreshInFlight = true;
   try {
-    const controlPlaneResponse = await fetch(`/v1/projects/${projectId}/control-plane`);
-    const controlPlanePayload = await controlPlaneResponse.json();
-    controlPlane = controlPlanePayload.ok ? controlPlanePayload.controlPlane : null;
-  } catch {
-    controlPlane = null;
+    const response = await fetch(`/v1/projects/${projectId}/state`);
+    const payload = await response.json();
+    if (!payload.ok) throw new Error(payload.error || 'Failed to load state.');
+    state = payload.state;
+    // Avatar task truth must not inherit unrelated fleet telemetry or authority.
+    if (state.project.subject?.kind === 'avatar') {
+      controlPlane = null;
+      agentCrewOps = null;
+      render();
+      return;
+    }
+    try {
+      const controlPlaneResponse = await fetch(`/v1/projects/${projectId}/control-plane`);
+      const controlPlanePayload = await controlPlaneResponse.json();
+      controlPlane = controlPlanePayload.ok ? controlPlanePayload.controlPlane : null;
+    } catch {
+      controlPlane = null;
+    }
+    try {
+      const agentCrewResponse = await fetch(`/v1/projects/${projectId}/agent-crew-ops`);
+      const agentCrewPayload = await agentCrewResponse.json();
+      agentCrewOps = agentCrewPayload.ok ? agentCrewPayload.agentCrewOps : null;
+    } catch {
+      agentCrewOps = null;
+    }
+    render();
+  } finally {
+    refreshInFlight = false;
   }
-  try {
-    const agentCrewResponse = await fetch(`/v1/projects/${projectId}/agent-crew-ops`);
-    const agentCrewPayload = await agentCrewResponse.json();
-    agentCrewOps = agentCrewPayload.ok ? agentCrewPayload.agentCrewOps : null;
-  } catch {
-    agentCrewOps = null;
-  }
-  render();
 }
 
 function render() {
+  document.body.classList.toggle('workflow-mode', Boolean(state.workflow));
   renderStatus();
   renderActors();
   renderProtocol();
   renderBoard();
   renderTelemetry();
-  renderControlPlane();
-  renderAgentCrewOps();
-  renderReviewConsole();
-  renderAuthorityConsole();
-  renderPromotionWorkbench();
+  renderRoadmap();
+  const isAvatar = state.project.subject?.kind === 'avatar';
+  for (const selector of ['.control-plane-panel', '.agent-crew-panel', '.review-console', '.authority-console', '.promotion-workbench']) {
+    document.querySelector(selector).style.display = isAvatar || state.workflow ? 'none' : '';
+  }
+  if (!isAvatar) {
+    renderControlPlane();
+    renderAgentCrewOps();
+    renderReviewConsole();
+    renderAuthorityConsole();
+    renderPromotionWorkbench();
+  }
   renderReviewGate();
   renderMessages();
 }
@@ -202,7 +240,20 @@ function renderStatus() {
     pill(`${t.totalTasks} cards`),
     pill(`${t.totalEvents} events`),
     pill(`${t.progress}% done`),
-    pill(`${t.blockedCount} blocked`, t.blockedCount ? 'warn' : 'good')
+    pill(`${t.blockedCount} blocked`, t.blockedCount ? 'warn' : 'good'),
+    pill(
+      t.roadmapOk ? 'dependency graph valid' : 'roadmap attention',
+      t.roadmapOk ? 'good' : 'warn'
+    ),
+    ...(state.workflow?.stateConflicts.length ? [pill(`${state.workflow.stateConflicts.length} status conflicts`, 'warn')] : []),
+    ...(t.completionMemorials?.policyTasks
+      ? [
+          pill(`${t.completionMemorials.gptImageAttached} GPT memorials`),
+          pill(`${t.completionMemorials.kreaOpenQuests} Krea quests`),
+          pill(`${t.completionMemorials.demoCaptureClips || 0} demo clips`),
+          pill(`${t.completionMemorials.demoCaptureRequiredOpen || 0} capture proofs open`, t.completionMemorials.demoCaptureRequiredOpen ? 'warn' : 'good')
+        ]
+      : [])
   ].join('');
 }
 
@@ -235,6 +286,8 @@ function renderProtocol() {
 }
 
 function renderBoard() {
+  if (state.workflow) return renderWorkflow(state, board, appendEvent, loadState);
+  board.classList.remove('workflow-board');
   const grouped = new Map(state.columns.map((column) => [column.id, []]));
   for (const task of state.tasks) {
     if (!grouped.has(task.column)) grouped.set(task.column, []);
@@ -298,6 +351,10 @@ function renderTask(task) {
   const reviewDecision = task.lastReviewDecision
     ? `<p class="review-decision">Last decision: ${escapeHtml(task.lastReviewDecision.decision)} / ${escapeHtml(task.lastReviewDecision.actor)}</p>`
     : '';
+  const memorialRequired = task.completionMemorial?.policyEnabled && !task.completionMemorial?.grandfathered;
+  const doneAction = memorialRequired && !task.completionMemorial?.doneGateSatisfied
+    ? `<button type="button" disabled title="${escapeHtml(`Missing: ${(task.completionMemorial.doneGateMissing || []).join(', ')}`)}">Memorial gate</button>`
+    : `<button type="button" data-action="done" data-task-id="${escapeHtml(task.id)}">Done</button>`;
   const actions = task.column === 'review'
     ? `
         <button type="button" data-action="comment" data-task-id="${escapeHtml(task.id)}">Note</button>
@@ -308,10 +365,10 @@ function renderTask(task) {
         <button type="button" data-action="comment" data-task-id="${escapeHtml(task.id)}">Note</button>
         <button type="button" data-action="block" data-task-id="${escapeHtml(task.id)}">Block</button>
         <button type="button" data-action="review" data-task-id="${escapeHtml(task.id)}">Review</button>
-        <button type="button" data-action="done" data-task-id="${escapeHtml(task.id)}">Done</button>
+        ${doneAction}
       `;
   return `
-    <article class="task-card" draggable="true" data-task-id="${escapeHtml(task.id)}" data-owner="${escapeHtml(task.owner)}">
+    <article class="task-card ${task.onCriticalPath ? 'critical-task' : ''} ${task.column === 'ready' && !task.readiness?.valid ? 'readiness-invalid' : ''}" draggable="true" data-task-id="${escapeHtml(task.id)}" data-owner="${escapeHtml(task.owner)}">
       <div class="task-title">
         <h3>${escapeHtml(task.title)}</h3>
         <span class="priority">${escapeHtml(task.priority)}</span>
@@ -320,14 +377,79 @@ function renderTask(task) {
       <div class="task-meta">
         <span class="tag">${escapeHtml(task.owner)}</span>
         <span class="tag">${escapeHtml(task.lane)}</span>
+        ${task.milestone ? `<span class="tag roadmap-tag">${escapeHtml(task.milestone)}</span>` : ''}
+        ${task.epic ? `<span class="tag roadmap-tag">Epic: ${escapeHtml(task.epic)}</span>` : ''}
+        ${task.estimate !== null && task.estimate !== undefined ? `<span class="tag">Est: ${escapeHtml(task.estimate)}</span>` : ''}
+        ${task.dependsOn?.length ? `<span class="tag ${task.readiness?.eligible ? 'dependency-good' : 'dependency-warn'}">Deps ${task.readiness?.completeCount || 0}/${task.readiness?.totalCount || task.dependsOn.length}</span>` : ''}
+        ${task.evidenceRequirements?.length ? `<span class="tag">Evidence ${task.evidenceRequirements.length}</span>` : ''}
+        ${task.artifactLinks?.length ? `<span class="tag dependency-good">Artifacts ${task.artifactLinks.length}</span>` : ''}
+        ${memorialRequired ? `<span class="tag ${task.completionMemorial.doneGateSatisfied ? 'dependency-good' : 'dependency-warn'}">Memorial ${task.completionMemorial.doneGateSatisfied ? 'ready' : 'pending'}</span>` : ''}
+        ${task.completionMemorial?.demoCapture?.required ? '<span class="tag demo-required-tag">Demo capture required</span>' : ''}
+        ${task.onCriticalPath ? '<span class="tag critical-path-tag">Critical path</span>' : ''}
+        ${task.readiness?.waived ? '<span class="tag waiver-tag">Ready waiver</span>' : ''}
         ${task.node ? `<span class="tag">${escapeHtml(task.node)}</span>` : ''}
         ${task.tags.slice(0, 3).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
       </div>
+      ${renderCompletionMemorial(task)}
+      ${task.artifactLinks?.length ? `<div class="task-artifacts">${task.artifactLinks.slice(0, 3).map((link) => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">${escapeHtml(link.label || 'Evidence')}</a>`).join('')}</div>` : ''}
       ${reviewDecision}
       <div class="card-actions">
         ${actions}
       </div>
     </article>
+  `;
+}
+
+function renderCompletionMemorial(task) {
+  const memorial = task.completionMemorial;
+  if (!memorial?.policyEnabled || memorial.grandfathered) return '';
+  const request = memorial.request;
+  const credits = request?.attribution?.displayCredits?.length
+    ? request.attribution.displayCredits
+    : state.completionMemorials?.policy?.displayCredits || [];
+  const gptAsset = memorial.gptImage?.asset;
+  const kreaAsset = memorial.krea2Quest?.asset;
+  const demoCapture = memorial.demoCapture || {};
+  const demoClip = demoCapture.clips?.at(-1);
+  const demoPlan = demoCapture.plan;
+  const modelDisclosure = request?.attribution?.model?.disclosure || '';
+  return `
+    <section class="completion-memorial" data-status="${escapeHtml(memorial.gptImage?.status || 'not_requested')}">
+      <div class="memorial-credit-strip">
+        ${credits.map((credit) => `<span>${escapeHtml(credit)}</span>`).join('')}
+      </div>
+      ${gptAsset ? `
+        <figure class="memorial-visual">
+          <img src="${escapeHtml(gptAsset.href)}" alt="Artistic task memorial for ${escapeHtml(task.title)}" loading="lazy" decoding="async">
+          <figcaption>GPT Image · ${escapeHtml(gptAsset.provider?.model || gptAsset.provider?.modelDisclosure || 'model not exposed')}</figcaption>
+        </figure>
+      ` : `<p class="memorial-status">GPT Image: ${escapeHtml(memorial.gptImage?.status || 'not requested')}</p>`}
+      ${kreaAsset ? `
+        <figure class="memorial-visual local-fulfillment">
+          <img src="${escapeHtml(kreaAsset.href)}" alt="Local Krea 2 fulfillment for ${escapeHtml(task.title)}" loading="lazy" decoding="async">
+          <figcaption>Krea 2 local fulfillment · Guild review ${memorial.guildCredits?.length ? 'credited' : 'pending'}</figcaption>
+        </figure>
+      ` : memorial.krea2Quest?.status === 'open'
+        ? `<p class="memorial-quest">Open Quest: fulfill locally with Krea 2</p>`
+        : ''}
+      ${demoClip?.asset ? `
+        <figure class="memorial-visual demo-capture-visual">
+          <video src="${escapeHtml(demoClip.asset.href)}" controls muted playsinline preload="metadata" ${demoClip.asset.posterHref ? `poster="${escapeHtml(demoClip.asset.posterHref)}"` : ''}></video>
+          <figcaption>Product demo · ${escapeHtml(demoClip.asset.durationSeconds ? `${demoClip.asset.durationSeconds}s` : 'duration unreported')} · ${escapeHtml(demoPlan?.intent?.viewerEmotion || 'direct proof')}</figcaption>
+        </figure>
+      ` : demoPlan ? `
+        <p class="memorial-demo-status">Demo: ${escapeHtml(demoCapture.status || 'planned')} · ${escapeHtml(demoPlan.intent?.proofMoment || '')}</p>
+      ` : '<p class="memorial-demo-status">Demo capture has not been planned.</p>'}
+      ${request ? `
+        <details>
+          <summary>Execution receipt</summary>
+          <p>${escapeHtml(request.summary)}</p>
+          <p>${escapeHtml(modelDisclosure)}</p>
+          <code>${escapeHtml(request.requestId)}</code>
+          ${demoPlan ? `<p><strong>HyperFrames:</strong> ${escapeHtml(demoPlan.edit?.hyperframesRole || '')} · ${escapeHtml((demoPlan.edit?.heygenBeatIds || []).join(', '))}</p>` : ''}
+        </details>
+      ` : `<p class="memorial-status">Completion request has not been recorded.</p>`}
+    </section>
   `;
 }
 
@@ -354,6 +476,112 @@ function renderTelemetry() {
       `;
     })
     .join('');
+}
+
+function renderRoadmap() {
+  const roadmap = state.roadmap;
+  if (!roadmap) {
+    roadmapGrid.innerHTML = '<p class="empty-state">Roadmap metadata is unavailable.</p>';
+    milestoneRows.innerHTML = '';
+    epicRows.innerHTML = '';
+    criticalPath.innerHTML = '';
+    dependencyHealth.innerHTML = '';
+    lovableGates.innerHTML = '';
+    return;
+  }
+
+  const health = roadmap.dependencyHealth;
+  roadmapGrid.innerHTML = [
+    consoleMetric('Milestones', roadmap.milestones.filter((row) => row.id !== 'Unassigned').length, `${roadmap.unassigned.milestone} unassigned`),
+    consoleMetric('Dependency edges', health.totalEdges, `${health.readyViolations.length} Ready warnings`),
+    consoleMetric('Critical chain', roadmap.criticalPath.length, 'weighted task span'),
+    consoleMetric('Lovable gates', roadmap.lovableGates.length, `${roadmap.lovableGates.filter((gate) => gate.column === 'done').length} accepted`)
+  ].join('');
+
+  milestoneRows.innerHTML = roadmap.milestones
+    .map(renderRoadmapGroup)
+    .join('') || '<p class="empty-state">No milestone metadata yet.</p>';
+
+  epicRows.innerHTML = roadmap.epics
+    .slice(0, 10)
+    .map(renderRoadmapGroup)
+    .join('') || '<p class="empty-state">No epic metadata yet.</p>';
+
+  criticalPath.innerHTML = roadmap.criticalPath.length
+    ? roadmap.criticalPath
+      .map((task, index) => `
+        ${index ? '<span class="critical-arrow">→</span>' : ''}
+        <button class="critical-node" type="button" data-roadmap-task="${escapeHtml(task.id)}" title="${escapeHtml(task.title)}">${escapeHtml(task.id)}</button>
+      `)
+      .join('')
+    : '<p class="empty-state">No dependency chain is recorded.</p>';
+
+  dependencyHealth.innerHTML = `
+    <div class="dependency-summary">
+      ${roadmapPill(`${health.unknown.length} unknown`, health.unknown.length === 0)}
+      ${roadmapPill(`${health.cycles.length} cycles`, health.cycles.length === 0)}
+      ${roadmapPill(`${health.readyViolations.length} Ready violations`, health.readyViolations.length === 0)}
+      ${roadmapPill(`${health.milestoneInversions.length} milestone inversions`, health.milestoneInversions.length === 0)}
+      ${roadmapPill(`${health.proseDependencyGaps.length} prose/graph gaps`, health.proseDependencyGaps.length === 0)}
+      ${roadmapPill(`${health.unrootedGates.length} unrooted gates`, health.unrootedGates.length === 0)}
+    </div>
+    ${renderDependencyIssues(health)}
+  `;
+
+  lovableGates.innerHTML = roadmap.lovableGates.length
+    ? roadmap.lovableGates.map((gate) => `
+        <button class="roadmap-gate" type="button" data-roadmap-task="${escapeHtml(gate.id)}">
+          <span>${escapeHtml(gate.title)}</span>
+          <strong>${escapeHtml(gate.column)}</strong>
+        </button>
+      `).join('')
+    : '<p class="empty-state">Tag gate cards with lovable-gate to track them here.</p>';
+
+  for (const button of document.querySelectorAll('[data-roadmap-task]')) {
+    button.addEventListener('click', () => focusRoadmapTask(button.dataset.roadmapTask));
+  }
+}
+
+function renderRoadmapGroup(group) {
+  return `
+    <article class="roadmap-row">
+      <div class="roadmap-row-head">
+        <strong>${escapeHtml(group.id)}</strong>
+        <span>${group.done}/${group.total} · ${group.progress}%</span>
+      </div>
+      <div class="roadmap-progress" aria-label="${escapeHtml(group.id)} progress">
+        <span style="width:${Math.max(0, Math.min(100, Number(group.progress) || 0))}%"></span>
+      </div>
+      <small>${group.ready} ready · ${group.inProgress} active · ${group.review} review · ${group.blocked} blocked</small>
+    </article>
+  `;
+}
+
+function renderDependencyIssues(health) {
+  const issues = [
+    ...health.unknown.slice(0, 3).map((issue) => `${issue.taskId} → unknown ${issue.dependencyId}`),
+    ...health.cycles.slice(0, 2).map((cycle) => `Cycle: ${cycle.join(' → ')}`),
+    ...health.readyViolations.slice(0, 3).map((issue) => `${issue.taskId} Ready before ${issue.unmet.join(', ') || 'cycle resolution'}`),
+    ...health.milestoneInversions.slice(0, 3).map((issue) => `${issue.taskId} (${issue.taskMilestone}) depends on ${issue.dependencyId} (${issue.dependencyMilestone})`),
+    ...health.proseDependencyGaps.slice(0, 3).map((issue) => `${issue.taskId} says Depends on but has no dependency edges`),
+    ...health.unrootedGates.slice(0, 3).map((issue) => `${issue.taskId} is a milestone gate with no prerequisites`),
+    ...health.criticalPathInversions.slice(0, 3).map((issue) => `Critical path regresses ${issue.fromTaskId} (${issue.fromMilestone}) → ${issue.toTaskId} (${issue.toMilestone})`)
+  ];
+  return issues.length
+    ? `<ul class="dependency-issues">${issues.map((issue) => `<li>${escapeHtml(issue)}</li>`).join('')}</ul>`
+    : '<p class="roadmap-ok">Dependencies are internally consistent.</p>';
+}
+
+function roadmapPill(label, ok) {
+  return `<span class="roadmap-health-pill ${ok ? 'good' : 'warn'}">${escapeHtml(label)}</span>`;
+}
+
+function focusRoadmapTask(taskId) {
+  const card = board.querySelector(`[data-task-id="${cssEscape(taskId)}"]`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.classList.add('roadmap-focus');
+  window.setTimeout(() => card.classList.remove('roadmap-focus'), 1800);
 }
 
 function renderControlPlane() {
@@ -1207,12 +1435,22 @@ async function createTask(event) {
       owner: taskOwner.value,
       priority: document.querySelector('#taskPriority').value,
       lane: 'Coordination',
+      milestone: document.querySelector('#taskMilestone').value.trim() || null,
+      epic: document.querySelector('#taskEpic').value.trim() || null,
+      estimate: document.querySelector('#taskEstimate').value.trim() || null,
+      dependsOn: splitList(document.querySelector('#taskDependsOn').value),
+      evidenceRequirements: splitLines(document.querySelector('#taskEvidenceRequirements').value),
       tags: ['manual'],
       acceptance: []
     }
   });
   document.querySelector('#taskTitle').value = '';
   document.querySelector('#taskDescription').value = '';
+  document.querySelector('#taskMilestone').value = '';
+  document.querySelector('#taskEpic').value = '';
+  document.querySelector('#taskEstimate').value = '';
+  document.querySelector('#taskDependsOn').value = '';
+  document.querySelector('#taskEvidenceRequirements').value = '';
   await loadState();
 }
 
@@ -1246,13 +1484,19 @@ async function appendReviewDecision(event) {
 }
 
 async function moveTask(taskId, to, actor) {
-  await appendEvent({
-    type: 'task_moved',
-    actor,
-    task_id: taskId,
-    payload: { to }
-  });
-  await loadState();
+  try {
+    await appendEvent({
+      type: 'task_moved',
+      actor,
+      task_id: taskId,
+      payload: { to }
+    });
+    await loadState();
+    return true;
+  } catch (error) {
+    window.alert(error.message);
+    return false;
+  }
 }
 
 function focusReviewGate(taskId) {
@@ -1332,6 +1576,19 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;');
+}
+
+function splitList(value) {
+  return Array.from(new Set(String(value || '').split(',').map((item) => item.trim()).filter(Boolean)));
+}
+
+function splitLines(value) {
+  return Array.from(new Set(String(value || '').split(/\r?\n/).map((item) => item.trim()).filter(Boolean)));
+}
+
+function cssEscape(value) {
+  if (window.CSS?.escape) return window.CSS.escape(String(value));
+  return String(value).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
 }
 
 function slugify(value) {

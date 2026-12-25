@@ -1,0 +1,9 @@
+{
+  "contract": "hapa.protocol-index/v1",
+  "owner": "hapa-overwatch-kanban",
+  "documents": [{
+    "slug": "hapa-overwatch-work-tracks-v1",
+    "title": "Hapa work tracks, evidence prerequisites and enabled decisions",
+    "path": "docs/WORK_TRACKS.md"
+  }]
+}

@@ -1,0 +1,1244 @@
+{
+  "version": "hapa.harness-workplan/1",
+  "project": "hapa-app-hapa-harness",
+  "source": "/Users/calderwong/Desktop/hapa-harness/HAPA_LIVING_AVATAR_MVP_DISCOVERY_v0.3.md",
+  "tracks": [
+    {
+      "id": "core-identity",
+      "label": "Core & Identity",
+      "color": "#c4a3ff",
+      "description": "Harness capabilities and multiple models serving one persistent Avatar."
+    },
+    {
+      "id": "games-memory",
+      "label": "Games & Memory",
+      "color": "#6fdda3",
+      "description": "Play, coach, learn and remember through authoritative Hapa game and memory owners."
+    },
+    {
+      "id": "duplex-embodiment",
+      "label": "Duplex & Embodiment",
+      "color": "#ffbd72",
+      "description": "Listen, speak and think concurrently; embodied encounters and optional interaction lanes."
+    },
+    {
+      "id": "telemetry-tuning",
+      "label": "Telemetry & Tuning",
+      "color": "#65d8f5",
+      "description": "Human-guided iteration through causal traces, context, resource and experience measurements."
+    }
+  ],
+  "existingTracks": {
+    "hh-001": [
+      "core-identity"
+    ],
+    "hh-002": [
+      "core-identity"
+    ],
+    "hh-003": [
+      "core-identity"
+    ],
+    "hh-004": [
+      "core-identity",
+      "games-memory"
+    ],
+    "hh-005": [
+      "core-identity"
+    ],
+    "hh-006": [
+      "core-identity"
+    ],
+    "hh-007": [
+      "core-identity",
+      "games-memory"
+    ],
+    "hh-008": [
+      "core-identity",
+      "games-memory"
+    ],
+    "hh-009": [
+      "core-identity",
+      "games-memory"
+    ],
+    "hh-010": [
+      "core-identity"
+    ],
+    "hh-011": [
+      "core-identity"
+    ],
+    "hh-012": [
+      "core-identity",
+      "games-memory"
+    ],
+    "hh-013": [
+      "core-identity",
+      "telemetry-tuning"
+    ],
+    "hh-014": [
+      "games-memory",
+      "core-identity"
+    ],
+    "hh-015": [
+      "core-identity"
+    ],
+    "hh-016": [
+      "core-identity"
+    ],
+    "hh-017": [
+      "core-identity",
+      "games-memory",
+      "telemetry-tuning"
+    ],
+    "hh-018": [
+      "core-identity",
+      "telemetry-tuning"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "hh-board-019",
+      "payload": {
+        "title": "Upgrade Harness board: work tracks, evidence gates and decisions",
+        "description": "Current authorized cycle: upgrade coordination before beginning the Living Avatar build. Preserve all prior cards and append-only history.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Board workflow",
+        "dependsOn": [],
+        "dependencyGates": [],
+        "acceptance": [
+          "All existing and incremental cards carry one or more of four tracks.",
+          "Focus/group UI, dependency reasons, evidence gates, reverse links and decision outcomes work through owner UI/API/CLI.",
+          "Cycle, missing-reference, stale-edit and premature-transition rejection demonstrated; no Living Avatar work started."
+        ],
+        "evidenceRequirements": [
+          "Current user request, December 2: three-part board upgrade."
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Current authorized cycle: upgrade coordination before beginning the Living Avatar build. Preserve all prior cards and append-only history."
+      }
+    },
+    {
+      "id": "hh-la-001",
+      "payload": {
+        "title": "Reconcile installed Haru / Inkling Mini and preserve deliberate baseline",
+        "description": "Identify exact installed artifacts, owners, runtimes and current Harness checkout; reuse current work and document unknowns. This adds the new faculties to the inventory scope of hh-011 without duplicating its existing profile qualification.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-001",
+            "requires": "done",
+            "reason": "Reuse the existing specification and local inventory method."
+          }
+        ],
+        "acceptance": [
+          "Pin actual Haru and exact Inkling Mini or report incompatible/missing variant.",
+          "Record a small unchanged deliberate baseline, resource limits, permission and service handles; no model substitution or duplicated weights."
+        ],
+        "evidenceRequirements": [
+          "ME-01\u201304; HA-01\u201302; IL-02; \u00a70C"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Read existing configured model/service inventory and current Harness handoff; identify exact Mini and Haru before any serving change."
+      }
+    },
+    {
+      "id": "hh-la-002",
+      "payload": {
+        "title": "Attach optional Inkling Mini profile to Harness",
+        "description": "Use existing registry, context compiler and scoped native/cognitive admission for an explicit Inkling profile; preserve global routes.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-la-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-001",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Actual bounded local request with exact tokenizer/template/model IDs and structured-output validation.",
+          "Measure cold/warm context, cancellation and cache evidence; retain mandatory persona and role context."
+        ],
+        "evidenceRequirements": [
+          "ME-02\u201303; HA-02\u201304"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Use existing registry, context compiler and scoped native/cognitive admission for an explicit Inkling profile; preserve global routes."
+      }
+    },
+    {
+      "id": "hh-la-003",
+      "payload": {
+        "title": "Attach Haru native duplex audio with independent Stop",
+        "description": "Use installed native Haru session and approved replay/voice before consented microphone. Keep the audio clock independent of owner reads, cognition and logging.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Duplex & Embodiment",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-la-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-001",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Real PCM in/out; compare supported BF16/INT8 with same input.",
+          "Explicit consent, mute, Stop and late-output fence; no audio after confirmed Stop.",
+          "Frame timing and acoustic/conversational latency remain separate."
+        ],
+        "evidenceRequirements": [
+          "ME-01; LV-02; HA-05"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Use installed native Haru session and approved replay/voice before consented microphone. Keep the audio clock independent of owner reads, cognition and logging."
+      }
+    },
+    {
+      "id": "hh-tel-001",
+      "payload": {
+        "title": "Attach minimum live encounter instrumentation",
+        "description": "Provide the smallest useful causal view before tuning: model identities, audio deadlines/dropouts, cognitive request spans, context/source references and a human time marker. Full dashboard finishing belongs to hh-tel-002.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "telemetry-tuning",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Telemetry & Tuning",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-la-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-001",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Real data or typed unavailable; fixture data explicitly segregated.",
+          "One interaction can be traced from input/admission through model to actual effect.",
+          "Collection is bounded and off audio callbacks; initial UI/API/CLI inspection shares semantics."
+        ],
+        "evidenceRequirements": [
+          "TEL-01\u201303/05 initial; \u00a79A"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Reuse model-status bindings and actual producer events; attach minimum measurements, not the complete dashboard."
+      }
+    },
+    {
+      "id": "hh-la-004",
+      "payload": {
+        "title": "Fit hot dual faculties and foreground resource admission",
+        "description": "Measure both alone, resident idle and actively contending; use a scoped foreground lease and bounded cognitive work without stopping unrelated workloads.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-002",
+          "hh-la-003",
+          "hh-tel-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-tel-001",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Both actual models remain warm with no hidden reload.",
+          "Correlated audio misses and Inkling prefill/decode/queue baseline under declared workload.",
+          "Explicit admission/degradation and resource accounting; resident weights are not a GPU reservation."
+        ],
+        "evidenceRequirements": [
+          "ME-04; HA-06; B0\u2013B2"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Measure both alone, resident idle and actively contending; use a scoped foreground lease and bounded cognitive work without stopping unrelated workloads."
+      }
+    },
+    {
+      "id": "hh-dec-001",
+      "payload": {
+        "title": "Choose the first dual-model operating recipe",
+        "description": "Review actual precision, cache/draft and contention evidence with the human before freezing a candidate.",
+        "column": "backlog",
+        "owner": "Calder",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Decision",
+        "dependsOn": [
+          "hh-la-004"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-004",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Record exact candidate configuration and user verdict with evidence.",
+          "A hold or retest remains an honest outcome; no automatic promotion from TPS."
+        ],
+        "evidenceRequirements": [
+          "ME-04; TEL-09 initial"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Review actual precision, cache/draft and contention evidence with the human before freezing a candidate.",
+        "decision": {
+          "question": "Which measured recipe is suitable for the first integrated encounter?",
+          "options": [
+            "Candidate accepted for integration",
+            "Retest with changed hypothesis",
+            "Hold: no acceptable recipe"
+          ],
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "hh-la-005",
+      "payload": {
+        "title": "Implement optional lane transitions and continuity",
+        "description": "Deliberate / Real-time / Auto are interaction policies, independent of role. Preserve accepted history, commitments and deliberate tasks across both directions.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-la-002",
+          "hh-la-003"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Admitted transitions, requested/effective mode and reason visible; failed warmup leaves deliberate usable.",
+          "Mic can stop immediately; old audio, gestures and effects fenced by epoch.",
+          "Keep-warm is separate from mic consent; no automatic restored-session capture."
+        ],
+        "evidenceRequirements": [
+          "IL-01\u201304/06; HA-03/05"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Deliberate / Real-time / Auto are interaction policies, independent of role. Preserve accepted history, commitments and deliberate tasks across both directions."
+      }
+    },
+    {
+      "id": "hh-la-006",
+      "payload": {
+        "title": "Attach user ASR and bounded semantic event scheduling",
+        "description": "Reuse an existing local streaming path if suitable. Distinguish actual user transcript from Haru generated and played speech; stabilize/coalesce events before cognition.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Duplex & Embodiment",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-la-003"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Actionable partial/final ASR with revisions, card-name and echo checks.",
+          "One bounded cognitive request, TTL/deadline and stale-result rejection.",
+          "No Avatar speech recycled as user intent; audio clock remains independent."
+        ],
+        "evidenceRequirements": [
+          "LV-03; U05; \u00a73/7"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Reuse an existing local streaming path if suitable. Distinguish actual user transcript from Haru generated and played speech; stabilize/coalesce events before cognition."
+      }
+    },
+    {
+      "id": "hh-la-007",
+      "payload": {
+        "title": "Test fresh-fact speech bridge and conversational arbitration",
+        "description": "Test supported Haru session hooks early. Define what Haru may say while cognition is pending, who owns a factual response, when stale utterances are suppressed, and how spoken errors are corrected.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "duplex-embodiment",
+          "games-memory"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Duplex & Embodiment",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-002",
+          "hh-la-003",
+          "hh-la-006"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-006",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Twelve fresh dynamic facts with actual audible results, exact numerator and interruption/deadline comparison.",
+          "No invented action success; never inject tool results as fake user mic audio.",
+          "Experiment records supported, unsupported or inconclusive outcome with evidence; unsupported is not full LV-08 acceptance."
+        ],
+        "evidenceRequirements": [
+          "LV-08; HA-10; B4; review sharpening: conversational arbitration"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Test supported Haru session hooks early. Define what Haru may say while cognition is pending, who owns a factual response, when stale utterances are suppressed, and how spoken errors are corrected."
+      }
+    },
+    {
+      "id": "hh-dec-002",
+      "payload": {
+        "title": "Choose grounded speech path from bridge evidence",
+        "description": "Select native live grounding, a labeled UI/controlled-speech partial path, or further research based on actual audible evidence. Full MVP depends specifically on the native-grounding outcome.",
+        "column": "backlog",
+        "owner": "Calder",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "duplex-embodiment",
+          "games-memory"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Duplex & Embodiment",
+        "milestone": "Decision",
+        "dependsOn": [
+          "hh-la-007"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-007",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Human decision and evidence recorded; UI/TTS fallback remains explicitly partial.",
+          "Speech arbiter prevents overlapping voices and distinguishes Haru, controlled speech and game receipts."
+        ],
+        "evidenceRequirements": [
+          "LV-08; \u00a77"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Select native live grounding, a labeled UI/controlled-speech partial path, or further research based on actual audible evidence. Full MVP depends specifically on the native-grounding outcome.",
+        "decision": {
+          "question": "Which factual speech path does the bridge evidence support?",
+          "options": [
+            "Live Haru grounding qualified",
+            "Labeled UI / controlled-speech fallback",
+            "Hold: further bridge experiment"
+          ],
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "hh-la-008",
+      "payload": {
+        "title": "Fit existing rig to actual playout and one cognitive gesture",
+        "description": "Use existing Red Drive or another approved capability-compatible rig; actual played audio controls mouth and Inkling selects supported intent.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Duplex & Embodiment",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-002",
+          "hh-la-003",
+          "hh-la-006"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-006",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Actual playout clock drives mouth with honest approximate lip-sync label.",
+          "One meaningful supported gesture with channel arbitration, TTL, interruption and rest.",
+          "Human feedback on motion and timing; no assumed arbitrary arm/body capability."
+        ],
+        "evidenceRequirements": [
+          "LV-04\u201305; U07; \u00a74"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Use existing Red Drive or another approved capability-compatible rig; actual played audio controls mouth and Inkling selects supported intent."
+      }
+    },
+    {
+      "id": "hh-la-009",
+      "payload": {
+        "title": "Attach real-time game observation and confirmed actions",
+        "description": "Extend the already demonstrated hh-014 coach/opponent/legal-action journey to the encounter lane. Reuse its owner validation and receipts, not a competing game controller.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "games-memory",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Games & Memory",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-005",
+          "hh-la-006",
+          "hh-008"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-005",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-006",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-008",
+            "requires": "done",
+            "reason": "Reuse durable owner receipt reconciliation."
+          }
+        ],
+        "acceptance": [
+          "Current public/role-safe state and legal options; host confirms exactly one real action.",
+          "Changed board facts, stale/duplicate inputs and role transitions checked.",
+          "Shop capability is reconciled; a match-action fallback is labeled if the shop is absent."
+        ],
+        "evidenceRequirements": [
+          "LV-06; HA-08; \u00a75/10"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Extend the already demonstrated hh-014 coach/opponent/legal-action journey to the encounter lane. Reuse its owner validation and receipts, not a competing game controller."
+      }
+    },
+    {
+      "id": "hh-dec-003",
+      "payload": {
+        "title": "Resolve encounter memory scope and owner grant",
+        "description": "Existing approved Red post-match proposal writes do not automatically cover relationship memories from general encounters. Determine the actual permissible capture scope with the owner.",
+        "column": "backlog",
+        "owner": "Calder",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "games-memory",
+          "core-identity",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Games & Memory",
+        "milestone": "Decision",
+        "dependsOn": [
+          "hh-007",
+          "hh-la-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-007",
+            "requires": "done",
+            "reason": "Reuse canonical capture contract."
+          },
+          {
+            "taskId": "hh-la-001",
+            "requires": "verified",
+            "reason": "Bind the actual encounter identity and owner."
+          }
+        ],
+        "acceptance": [
+          "Exact namespace/principal/read/write purpose and durable permission recorded.",
+          "No inferred extension from post-match permission; hold or narrower scope is supported."
+        ],
+        "evidenceRequirements": [
+          "HA-07; LV-07; U08"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Existing approved Red post-match proposal writes do not automatically cover relationship memories from general encounters. Determine the actual permissible capture scope with the owner.",
+        "decision": {
+          "question": "What encounter memory capture scope is actually authorized?",
+          "options": [
+            "Encounter relationship proposals authorized",
+            "Post-match scope only",
+            "Hold: owner decision required"
+          ],
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "hh-la-010",
+      "payload": {
+        "title": "Capture and recall an approved encounter memory",
+        "description": "Retrieve through the canonical owner, capture an approved benign relationship preference/correction, then recall after a fresh encounter. This is additional to existing post-match capture.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "games-memory",
+          "core-identity",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Games & Memory",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-005",
+          "hh-dec-003",
+          "hh-008"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-005",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-dec-003",
+            "requires": "verified",
+            "reason": "General encounter capture needs an actual scoped grant.",
+            "outcome": "Encounter relationship proposals authorized"
+          },
+          {
+            "taskId": "hh-008",
+            "requires": "done",
+            "reason": "Reuse ambiguity-safe outbox/receipt lookup."
+          }
+        ],
+        "acceptance": [
+          "Source-linked retrieval and owner commit/ack remain separate.",
+          "Fresh-session recall uses persisted owner data; denied scope and other player remain isolated.",
+          "Correction/proposal provenance preserved; no new canonical corpus."
+        ],
+        "evidenceRequirements": [
+          "LV-07; HA-07; \u00a76/10"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Retrieve through the canonical owner, capture an approved benign relationship preference/correction, then recall after a fresh encounter. This is additional to existing post-match capture."
+      }
+    },
+    {
+      "id": "hh-la-011",
+      "payload": {
+        "title": "Attach deliberate task delegation during encounters",
+        "description": "Allow a bounded permitted Harness task to be requested from an encounter with visible progress and separately admitted resource use.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-004",
+          "hh-la-005"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-004",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-005",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Acknowledgment is distinct from progress and completion.",
+          "Heavy work queues or changes lane when audio budget cannot support it.",
+          "Task survival after encounter requires explicit retention policy; late encounter effects stay fenced."
+        ],
+        "evidenceRequirements": [
+          "IL-05; \u00a70B"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Allow a bounded permitted Harness task to be requested from an encounter with visible progress and separately admitted resource use."
+      }
+    },
+    {
+      "id": "hh-tel-002",
+      "payload": {
+        "title": "Expand cockpit: history, filters, context and causal inspection",
+        "description": "Extend the minimum view to synchronized live/history charts, host/Avatar/model filters, source/context inspector, tool/memory events and experiment marks.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "telemetry-tuning",
+          "core-identity"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Telemetry & Tuning",
+        "milestone": "Attach",
+        "dependsOn": [
+          "hh-tel-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-tel-001",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Same-window UI/API/CLI and desktop queries/export agree; pause display differs from stop collection.",
+          "Actual producer/request/clock IDs, cache vs logical context, shared/unattributed resources and unknown counters stay explicit.",
+          "Human can trace a perceived glitch to relevant stages; full view can be hidden during normal use."
+        ],
+        "evidenceRequirements": [
+          "TEL-02/05\u201306/09; \u00a79A.2\u20135"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Extend the minimum view to synchronized live/history charts, host/Avatar/model filters, source/context inspector, tool/memory events and experiment marks."
+      }
+    },
+    {
+      "id": "hh-tel-003",
+      "payload": {
+        "title": "Tighten telemetry overhead, bounded retention and privacy",
+        "description": "Compare lightweight collection OFF/ON, bound samples/traces/queues and redacted exports, and exercise restart/cursor gaps without replaying inference.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "telemetry-tuning",
+          "duplex-embodiment"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Telemetry & Tuning",
+        "milestone": "Tighten",
+        "dependsOn": [
+          "hh-tel-002",
+          "hh-la-004"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-tel-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-004",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          }
+        ],
+        "acceptance": [
+          "Paired overhead results, deadline/dropout effects and limitations measured.",
+          "Declared task-compatible retention caps; no raw private audio/prompts or memory bodies by default.",
+          "60-minute bounded operation shares the integrated soak evidence when applicable; no redundant run."
+        ],
+        "evidenceRequirements": [
+          "TEL-07\u201308; \u00a79A.6"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Compare lightweight collection OFF/ON, bound samples/traces/queues and redacted exports, and exercise restart/cursor gaps without replaying inference."
+      }
+    },
+    {
+      "id": "hh-tel-004",
+      "payload": {
+        "title": "Verify shared-model attribution and Telemetry / I/O Bar handoff",
+        "description": "Qualify per-Avatar accounting with an actually permitted second identity and integrate coarse summaries through existing Telemetry and I/O Bar owners.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "telemetry-tuning",
+          "core-identity"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Telemetry & Tuning",
+        "milestone": "Tighten",
+        "dependsOn": [
+          "hh-tel-002",
+          "hh-009"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-tel-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-009",
+            "requires": "done",
+            "reason": "Reuse the outstanding second-namespace authority and isolation qualification; do not create a duplicate permission request."
+          }
+        ],
+        "acceptance": [
+          "Two identities sharing one instance remain separately attributable with weights counted once.",
+          "No invented per-model GPU/ANE percentages or cross-role payload exposure.",
+          "Actual coarse owner handoff/registration or an explicit open owner gate."
+        ],
+        "evidenceRequirements": [
+          "TEL-04/10"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Qualify per-Avatar accounting with an actually permitted second identity and integrate coarse summaries through existing Telemetry and I/O Bar owners."
+      }
+    },
+    {
+      "id": "hh-la-012",
+      "payload": {
+        "title": "Fit complete encounter journey across audio, body, game and memory",
+        "description": "Exercise the single-Avatar journey across all required surfaces using the selected recipe, actual scoped memories and game effects; preserve deliberate operation.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "games-memory",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Fit",
+        "dependsOn": [
+          "hh-la-008",
+          "hh-la-009",
+          "hh-la-010",
+          "hh-la-011",
+          "hh-tel-002",
+          "hh-dec-001"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-008",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-009",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-010",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-la-011",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-tel-002",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-dec-001",
+            "requires": "verified",
+            "reason": "Use the human-selected measured recipe.",
+            "outcome": "Candidate accepted for integration"
+          }
+        ],
+        "acceptance": [
+          "Speak, interrupt, inspect current card, gesture, confirm action, approve memory and recall after restart.",
+          "Both lane directions and pending work/owner failures retain identity, authority and Stop.",
+          "UI-grounded partial fit may be recorded, but cannot satisfy the factual speech gate."
+        ],
+        "evidenceRequirements": [
+          "\u00a710; IL/LV/HA integration"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Exercise the single-Avatar journey across all required surfaces using the selected recipe, actual scoped memories and game effects; preserve deliberate operation."
+      }
+    },
+    {
+      "id": "hh-la-013",
+      "payload": {
+        "title": "Qualify integrated Living Avatar candidate and human experience",
+        "description": "Tighten the fitted system with staged 30/60-minute runs, persona/voice coherence, recovery, privacy, observer effect and human verdict; reuse compatible evidence.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "games-memory",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Tighten",
+        "dependsOn": [
+          "hh-la-012",
+          "hh-tel-003",
+          "hh-tel-004",
+          "hh-dec-002"
+        ],
+        "dependencyGates": [
+          {
+            "taskId": "hh-la-012",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-tel-003",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-tel-004",
+            "requires": "verified",
+            "reason": "The named attachment and its focused evidence are required before this work."
+          },
+          {
+            "taskId": "hh-dec-002",
+            "requires": "verified",
+            "reason": "A fallback decision cannot close full spoken integration.",
+            "outcome": "Live Haru grounding qualified"
+          }
+        ],
+        "acceptance": [
+          "Full IL/ME/LV/HA/TEL acceptance matrix distinguishes pass/fail/blocked/not run.",
+          "Dynamic factual Haru speech, no invented success and measured dual-model operation required for full claim.",
+          "Human acceptance, exact operating config, rollback and launch/doctor handoff; no production certification by implication."
+        ],
+        "evidenceRequirements": [
+          "\u00a79\u201312; complete v0.3 requirements"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Tighten the fitted system with staged 30/60-minute runs, persona/voice coherence, recovery, privacy, observer effect and human verdict; reuse compatible evidence."
+      }
+    },
+    {
+      "id": "hh-la-014",
+      "payload": {
+        "title": "Reconcile execution brief and standalone learning collateral",
+        "description": "Sharpen the existing documents without creating another specification: bound first instrumentation milestone, add conversational arbitration examples and align standalone card wording.",
+        "column": "backlog",
+        "owner": "Codex",
+        "priority": "P1",
+        "lane": "Living Avatar planning",
+        "workTracks": [
+          "core-identity",
+          "duplex-embodiment",
+          "telemetry-tuning"
+        ],
+        "tags": [
+          "living-avatar-v0.3",
+          "incremental-scope"
+        ],
+        "epic": "Core & Identity",
+        "milestone": "Handoff",
+        "dependsOn": [],
+        "dependencyGates": [],
+        "acceptance": [
+          "Cards say active consented encounter rather than unrestricted always-on.",
+          "Embodiment claims match supported rig capabilities; conceptual/unearned state visible independently of README.",
+          "Campfire remains navigation; v0.3 controlling; missing Wisdom illustrations recorded as collateral debt, not a product blocker."
+        ],
+        "evidenceRequirements": [
+          "Review findings; Campfire, kickoff, Wisdom/learning collateral"
+        ],
+        "verification": {
+          "status": "pending",
+          "evidence": [],
+          "note": "Not run. Planning only; no model, owner, runtime or human acceptance claimed."
+        },
+        "nextAction": "Sharpen the existing documents without creating another specification: bound first instrumentation milestone, add conversational arbitration examples and align standalone card wording."
+      }
+    }
+  ]
+}

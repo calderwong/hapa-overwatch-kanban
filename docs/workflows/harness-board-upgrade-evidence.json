@@ -1,0 +1,55 @@
+{
+  "scope": "Harness board workflow only; no Living Avatar implementation",
+  "date": "2026-12-02",
+  "tasks": 40,
+  "original_tasks_preserved": 18,
+  "new_product_and_decision_cards": 21,
+  "board_upgrade_card": "hh-board-019",
+  "dependency_edges": 66,
+  "focused_tests_passed": 21,
+  "live_smoke_checks_passed": 8,
+  "migration_resumptions": [
+    {
+      "appended": 8,
+      "remaining": 33
+    },
+    {
+      "appended": 9,
+      "remaining": 24
+    },
+    {
+      "appended": 24,
+      "remaining": 0
+    },
+    {
+      "appended": 0,
+      "remaining": 0
+    }
+  ],
+  "historical_prefix_preserved": true,
+  "original_statuses_preserved": true,
+  "ui_observed": [
+    "Four colored track filters",
+    "Duplex focus: 19 unique cards",
+    "Track grouping",
+    "Dependency-clear focus: 2 cards within Duplex",
+    "Decision details with prerequisite and reverse link",
+    "Live premature Ready move refused: hh-dec-002 requires verified hh-la-007"
+  ],
+  "existing_status_conflicts": [
+    "hh-012",
+    "hh-013",
+    "hh-014",
+    "hh-015",
+    "hh-016"
+  ],
+  "second_brain_article": "hapa-overwatch-work-tracks-v1",
+  "second_brain_revision": "2c08caa537c7e22e1ec465340c1f8ace02196ccb6ee38465d96d6b9f821b93cb",
+  "second_brain_check_fresh": true,
+  "service": "Existing launchd ai.hapa.tech-inbox-overwatch reloaded once; Harness/model services unchanged",
+  "limitations": [
+    "Verification references are attributed assertions, not independently executed by the board.",
+    "Existing broad-task status conflicts are exposed without rewriting progress or resuming work.",
+    "Feature enabled only for the Harness project; Quest Keeper links to the same owner board."
+  ]
+}

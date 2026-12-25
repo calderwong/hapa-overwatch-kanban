@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/task-demo-capture-attachment.schema.json",
+  "title": "Hapa Task Product Demo Capture Attachment",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schemaVersion", "taskId", "captureId", "asset", "demo"],
+  "properties": {
+    "schemaVersion": { "const": "hapa.task-demo-capture-attachment.v1" },
+    "taskId": { "type": "string", "minLength": 1 },
+    "captureId": { "type": "string", "minLength": 1 },
+    "asset": {
+      "type": "object",
+      "required": ["id", "href", "sha256", "mediaType", "bytes", "durationSeconds", "width", "height", "fps"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "href": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "mediaType": { "type": "string", "pattern": "^video/" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "codec": { "type": ["string", "null"] },
+        "audioCodec": { "type": ["string", "null"] },
+        "hasAudio": { "type": "boolean" },
+        "provider": { "type": "object" }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "required": ["sourceCommit", "eventRange", "buildId", "verifiedActions", "truthBoundary"],
+      "properties": {
+        "sourceCommit": { "type": "string", "minLength": 1 },
+        "eventRange": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": ["integer", "string"] } },
+        "buildId": { "type": "string", "minLength": 1 },
+        "verifiedActions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "truthBoundary": { "type": "string", "minLength": 1 },
+        "take": { "type": ["integer", "null"], "minimum": 1 },
+        "directorTags": { "type": "array", "items": { "type": "string" } },
+        "heygenBeatIds": { "type": "array", "items": { "type": "string" } },
+        "heroWindow": { "type": "object" },
+        "handleSeconds": { "type": "number", "minimum": 0 },
+        "captionDraft": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

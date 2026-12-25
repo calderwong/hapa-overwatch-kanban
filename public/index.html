@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hapa Overwatch Kanban</title>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/workflow.css">
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <div>
           <p class="eyebrow">Hapa Protocol / Overwatch</p>
+          <a href="/avatars.html">Avatar work boards · human / agent collaboration</a>
           <h1 id="projectTitle">Hapa App Build Tracker</h1>
           <p class="project-summary" id="projectSummary"></p>
         </div>
@@ -58,6 +60,36 @@
             </div>
             <div class="telemetry-grid" id="telemetryGrid"></div>
             <div class="actor-load" id="actorLoad"></div>
+          </section>
+
+          <section class="panel roadmap-panel" aria-label="Roadmap dependencies and lovable gates">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Delivery map</p>
+                <h2>Roadmap &amp; Lovable Gates</h2>
+              </div>
+            </div>
+            <div class="roadmap-grid" id="roadmapGrid"></div>
+            <div class="roadmap-section">
+              <h3>Milestones</h3>
+              <div class="roadmap-list" id="milestoneRows"></div>
+            </div>
+            <div class="roadmap-section">
+              <h3>Epics</h3>
+              <div class="roadmap-list compact" id="epicRows"></div>
+            </div>
+            <div class="roadmap-section">
+              <h3>Critical dependency chain</h3>
+              <div class="critical-path" id="criticalPath"></div>
+            </div>
+            <div class="roadmap-section">
+              <h3>Dependency health</h3>
+              <div class="dependency-health" id="dependencyHealth"></div>
+            </div>
+            <div class="roadmap-section">
+              <h3>Lovable gates</h3>
+              <div class="roadmap-list" id="lovableGates"></div>
+            </div>
           </section>
 
           <section class="panel control-plane-panel" aria-label="Live telemetry control plane">
@@ -224,6 +256,26 @@
               <label class="wide">
                 Description
                 <textarea id="taskDescription" rows="3" placeholder="What should happen and how we know it is done."></textarea>
+              </label>
+              <label>
+                Milestone
+                <input id="taskMilestone" type="text" placeholder="M2 — Rules Proof">
+              </label>
+              <label>
+                Epic
+                <input id="taskEpic" type="text" placeholder="Simulation / Match">
+              </label>
+              <label>
+                Estimate
+                <input id="taskEstimate" type="text" placeholder="3 or S/M/L">
+              </label>
+              <label class="wide">
+                Depends On
+                <input id="taskDependsOn" type="text" placeholder="task-id-one, task-id-two">
+              </label>
+              <label class="wide">
+                Evidence Requirements
+                <textarea id="taskEvidenceRequirements" rows="3" placeholder="One requirement per line"></textarea>
               </label>
               <button type="submit">Create Card</button>
             </form>

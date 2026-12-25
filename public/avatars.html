@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hapa · Avatar Work Boards</title><link rel="stylesheet" href="/avatars.css"></head>
+<body><header><div><p class="eyebrow">Hapa / shared work · first-pass prototype</p><h1>Avatar work boards</h1><p>One identity. One attributable task history. Room to challenge and grow.</p></div><nav><a href="/">Project boards</a><a href="/docs/avatar-boards" target="_blank" rel="noreferrer">Protocol / API / CLI</a></nav></header>
+<main><section class="hapa-panel controls" aria-label="Board controls">
+<label>Avatar <select id="avatar"></select></label><label>Acting as <input id="actor" value="Human" maxlength="120"></label>
+<button id="refresh">Refresh</button><button id="sync">Register new Avatars</button><p class="muted">Actor labels record attribution, not authentication or permission.</p>
+</section><p id="status" role="status" aria-live="polite">Loading owner records…</p>
+<section class="hapa-panel"><h2 id="title">Select an Avatar</h2><p id="summary"></p><div id="counts" class="counts"></div><div id="links" class="links"></div>
+<div class="controls"><label>Group by <select id="group"><option value="status">Task status</option><option value="workstream">Workstream</option></select></label><label>Workstream <select id="track"><option value="">All workstreams</option></select></label><label>Find task or card <input id="search" type="search"></label><button id="newTask">Propose task</button></div></section>
+<section aria-label="Ranked Kanban board" id="board" class="board"></section>
+<section class="hapa-panel"><h2>Completion card ledger</h2><p>Assignments are design slots, not generated or minted Cards. Task evidence and artwork have separate states.</p><div id="cards"></div></section>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><button id="close" class="close">Close</button><div id="detailBody"></div></dialog>
+<script type="module" src="/avatars.js"></script></body></html>
