@@ -183,3 +183,7 @@ remain; private event histories and unrelated operator files are unchanged.
 ## Interface checks
 
 [Compare the documented interfaces](docs/FEATURE_PARITY.md) and see what each check can establish for this source edition.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE) with [additional terms](LICENSE-ADDITIONS.md): free to use, change and sell. Whoever passes on a changed version, or lets others use one over a network, gives them its source, and the line “Built on Hapa Overwatch Kanban, from Hapa” stays. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).
